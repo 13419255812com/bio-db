@@ -1,0 +1,48 @@
+generator client {
+  provider        = "prisma-client-js"
+  binaryTargets   = ["native"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model DataLink {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  url         String
+  source      String
+  category    String
+  tags        String   @default("[]")
+  status      String   @default("active")
+  shareToken  String   @unique @default(uuid())
+  shareCount  Int      @default(0)
+  clickCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String
+  parentId  String?
+  source    String
+  count     Int       @default(0)
+  createdAt DateTime  @default(now())
+}
+
+model ClassifyCache {
+  id        String   @id @default(uuid())
+  url       String   @unique
+  result    String
+  createdAt DateTime @default(now())
+}
